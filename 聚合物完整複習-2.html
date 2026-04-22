@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>聚合物完整複習 · 高中化學</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07090f; --bg2:#0c1020;
+  --card:rgba(255,255,255,.035); --card2:rgba(255,255,255,.06);
+  --border:rgba(255,255,255,.08); --border2:rgba(255,255,255,.14);
+  --text:#dde2ee; --muted:#6b7590;
+  --cyan:#38bdf8; --violet:#a78bfa; --green:#34d399;
+  --orange:#fb923c; --pink:#f472b6; --yellow:#fbbf24; --red:#f87171;
+  --mono:'JetBrains Mono',monospace;
+  --serif:'Noto Serif TC',serif;
+  --sans:'Noto Sans TC',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(1px 1px at  8% 14%,rgba(255,255,255,.5) 0%,transparent 100%),
+    radial-gradient(1px 1px at 22% 67%,rgba(255,255,255,.3) 0%,transparent 100%),
+    radial-gradient(1px 1px at 37%  9%,rgba(255,255,255,.4) 0%,transparent 100%),
+    radial-gradient(1px 1px at 51% 82%,rgba(255,255,255,.25) 0%,transparent 100%),
+    radial-gradient(1px 1px at 64% 28%,rgba(255,255,255,.45) 0%,transparent 100%),
+    radial-gradient(1px 1px at 79% 56%,rgba(255,255,255,.35) 0%,transparent 100%),
+    radial-gradient(1px 1px at 91% 38%,rgba(255,255,255,.55) 0%,transparent 100%),
+    radial-gradient(1px 1px at 13% 91%,rgba(255,255,255,.25) 0%,transparent 100%),
+    radial-gradient(1px 1px at 46% 44%,rgba(255,255,255,.4) 0%,transparent 100%),
+    radial-gradient(1px 1px at 83% 77%,rgba(255,255,255,.3) 0%,transparent 100%),
+    radial-gradient(1px 1px at  3% 52%,rgba(255,255,255,.45) 0%,transparent 100%),
+    radial-gradient(1px 1px at 70%  5%,rgba(255,255,255,.35) 0%,transparent 100%),
+    radial-gradient(1px 1px at 57% 72%,rgba(255,255,255,.25) 0%,transparent 100%),
+    radial-gradient(1px 1px at 29% 31%,rgba(255,255,255,.5) 0%,transparent 100%),
+    radial-gradient(1px 1px at 95% 88%,rgba(255,255,255,.35) 0%,transparent 100%);}
+nav{position:sticky;top:0;z-index:200;backdrop-filter:blur(24px);background:rgba(7,9,15,.9);border-bottom:1px solid var(--border);height:50px;display:flex;align-items:center;padding:0 1.5rem;gap:.2rem;overflow-x:auto;}
+nav::-webkit-scrollbar{display:none}
+.nav-brand{font-family:var(--mono);font-size:.78rem;font-weight:700;color:var(--cyan);white-space:nowrap;margin-right:1.2rem;flex-shrink:0;letter-spacing:.04em;}
+.nav-link{padding:.28rem .75rem;border-radius:6px;font-size:.75rem;white-space:nowrap;color:var(--muted);text-decoration:none;transition:all .18s;flex-shrink:0;}
+.nav-link:hover{color:var(--text);background:var(--card2);}
+.nav-link.active{color:var(--text);background:var(--card2);border:1px solid var(--border2);}
+.hero{position:relative;z-index:1;text-align:center;padding:4.5rem 2rem 2.5rem;}
+.hero-pill{display:inline-block;padding:.25rem .9rem;border:1px solid rgba(56,189,248,.3);border-radius:999px;font-family:var(--mono);font-size:.68rem;color:var(--cyan);letter-spacing:.12em;text-transform:uppercase;margin-bottom:1.2rem;}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(1.9rem,5vw,3rem);line-height:1.15;background:linear-gradient(130deg,#e8eaf0 0%,var(--cyan) 45%,var(--violet) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.8rem;}
+.hero p{color:var(--muted);font-size:.88rem;max-width:500px;margin:0 auto;line-height:1.75;}
+main{position:relative;z-index:1;max-width:1140px;margin:0 auto;padding:0 1.5rem 6rem;}
+.chapter{display:flex;align-items:center;gap:1rem;padding:3rem 0 1.5rem;}
+.chapter::after{content:'';flex:1;height:1px;background:var(--border);}
+.ch-inner{white-space:nowrap;}
+.ch-title{font-family:var(--serif);font-size:1.4rem;font-weight:700;line-height:1.2;}
+.ch-sub{font-size:.78rem;color:var(--muted);margin-top:.2rem;}
+.cat-row{display:flex;align-items:center;gap:.75rem;margin:2rem 0 1.2rem;}
+.cat-row::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.05);}
+.cat-pill{display:inline-flex;align-items:center;padding:.25rem .8rem;border-radius:6px;font-family:var(--mono);font-size:.65rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;}
+.pill-add{background:rgba(56,189,248,.1);color:var(--cyan);border:1px solid rgba(56,189,248,.2);}
+.pill-cond{background:rgba(167,139,250,.1);color:var(--violet);border:1px solid rgba(167,139,250,.2);}
+.pill-rub{background:rgba(52,211,153,.1);color:var(--green);border:1px solid rgba(52,211,153,.2);}
+.pcard{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:1.4rem;transition:transform .25s,border-color .25s,box-shadow .25s;}
+.pcard:hover{transform:translateY(-2px);border-color:rgba(56,189,248,.2);box-shadow:0 10px 40px rgba(0,0,0,.35);}
+.pcard-top{display:flex;align-items:stretch;border-bottom:1px solid var(--border);}
+.pcard-ident{flex:1;padding:1.1rem 1.4rem;border-right:1px solid var(--border);}
+.pcard-ident .zh{font-family:var(--serif);font-size:1.05rem;font-weight:700;margin-bottom:.15rem;}
+.pcard-ident .nick{font-size:.78rem;color:var(--orange);font-weight:600;margin-bottom:.12rem;}
+.pcard-ident .en{font-family:var(--mono);font-size:.7rem;color:var(--cyan);margin-bottom:.45rem;}
+.fbadge{display:inline-block;font-family:var(--mono);font-size:.72rem;color:var(--green);background:rgba(52,211,153,.07);border:1px solid rgba(52,211,153,.17);border-radius:5px;padding:.17rem .5rem;}
+.pcard-rec{width:84px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;padding:.75rem;}
+.r-num{font-family:var(--mono);font-size:1.5rem;font-weight:700;line-height:1;}
+.r-sym{font-size:1.1rem;}
+.r-code{font-family:var(--mono);font-size:.62rem;font-weight:700;letter-spacing:.07em;text-align:center;}
+.pcard-grid{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--border);}
+@media(max-width:600px){.pcard-grid{grid-template-columns:1fr;}}
+.pcell{padding:1rem 1.4rem;border-right:1px solid var(--border);border-bottom:1px solid var(--border);}
+.pcell:nth-child(2n){border-right:none;}
+.pcell:last-child,.pcell:nth-last-child(2):nth-child(odd){border-bottom:none;}
+.clabel{font-family:var(--mono);font-size:.62rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem;}
+.sbox{font-family:var(--mono);font-size:.71rem;line-height:1.7;color:var(--cyan);background:rgba(56,189,248,.045);border:1px solid rgba(56,189,248,.11);border-radius:7px;padding:.5rem .7rem;white-space:pre;overflow-x:auto;}
+.mbox{font-family:var(--mono);font-size:.71rem;line-height:1.7;color:var(--violet);background:rgba(167,139,250,.045);border:1px solid rgba(167,139,250,.11);border-radius:7px;padding:.5rem .7rem;white-space:pre;overflow-x:auto;}
+.mname{font-size:.79rem;color:var(--text);margin-bottom:.15rem;line-height:1.5;}
+.mnick{font-size:.73rem;color:var(--orange);margin-bottom:.28rem;}
+.mform{display:inline-block;font-family:var(--mono);font-size:.7rem;color:var(--green);background:rgba(52,211,153,.07);border:1px solid rgba(52,211,153,.14);border-radius:5px;padding:.15rem .48rem;margin-bottom:.35rem;}
+.tags{display:flex;flex-wrap:wrap;gap:.32rem;margin-top:.25rem;}
+.tag{padding:.18rem .55rem;border-radius:5px;font-size:.69rem;font-weight:500;background:rgba(251,146,60,.1);color:var(--orange);border:1px solid rgba(251,146,60,.2);}
+.tag-g{background:rgba(52,211,153,.1);color:var(--green);border-color:rgba(52,211,153,.2);}
+.itext{font-size:.81rem;line-height:1.7;color:var(--text);}
+.hl{color:var(--pink);font-weight:600;} .hlg{color:var(--green);font-weight:600;} .hlc{color:var(--cyan);font-weight:600;} .hlo{color:var(--orange);font-weight:600;} .hly{color:var(--yellow);font-weight:600;}
+.pnote{padding:.72rem 1.4rem;font-size:.76rem;color:var(--muted);line-height:1.65;background:rgba(255,255,255,.013);}
+.pnote strong{color:var(--yellow);}
+.ov-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:13px;}
+table{width:100%;border-collapse:collapse;font-size:.78rem;}
+th{text-align:left;padding:.62rem 1rem;font-family:var(--mono);font-size:.61rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border);white-space:nowrap;}
+td{padding:.72rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);vertical-align:top;line-height:1.55;}
+tr:last-child td{border-bottom:none;} tr:hover td{background:var(--card2);}
+.ms{font-family:var(--mono);font-size:.7rem;color:var(--green);}
+.es{font-family:var(--mono);font-size:.67rem;color:var(--cyan);}
+.ta{color:var(--cyan);font-weight:600;font-size:.73rem;}
+.tc{color:var(--violet);font-weight:600;font-size:.73rem;}
+.tr{color:var(--green);font-weight:600;font-size:.73rem;}
+.cmp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;}
+.cmp-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.1rem;}
+.cmp-card h4{font-family:var(--serif);font-size:.88rem;font-weight:700;margin-bottom:.65rem;padding-bottom:.45rem;border-bottom:1px solid var(--border);}
+.cmp-row{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem;padding:.26rem 0;font-size:.76rem;border-bottom:1px solid rgba(255,255,255,.03);}
+.cmp-row:last-child{border-bottom:none;} .cmp-k{color:var(--muted);flex-shrink:0;} .cmp-v{font-family:var(--mono);font-size:.68rem;text-align:right;line-height:1.4;}
+.tip{background:rgba(251,146,60,.06);border:1px solid rgba(251,146,60,.17);border-radius:10px;padding:.85rem 1.15rem;font-size:.8rem;line-height:1.7;margin-bottom:.85rem;color:var(--text);}
+.tip strong{color:var(--orange);}
+.qcard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.1rem 1.4rem;margin-bottom:1rem;}
+.qnum{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:50%;background:var(--cyan);color:var(--bg);font-size:.63rem;font-weight:700;margin-right:.4rem;}
+.qtext{font-size:.86rem;line-height:1.7;margin-bottom:.85rem;}
+.qbtn{border:1px solid var(--border2);background:var(--card2);color:var(--cyan);padding:.38rem .95rem;border-radius:7px;font-size:.76rem;cursor:pointer;font-family:var(--mono);transition:all .18s;}
+.qbtn:hover{background:rgba(56,189,248,.12);border-color:var(--cyan);}
+.qans{display:none;margin-top:.85rem;padding:.8rem 1.05rem;background:rgba(52,211,153,.06);border:1px solid rgba(52,211,153,.17);border-radius:8px;font-size:.81rem;line-height:1.75;color:var(--green);}
+.qans.show{display:block;}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .42s,transform .42s;}
+.rv.vis{opacity:1;transform:none;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">⬡ 聚合物</div>
+  <a class="nav-link" href="#overview">總覽</a>
+  <a class="nav-link" href="#addition">加成聚合物</a>
+  <a class="nav-link" href="#condensation">縮合聚合物</a>
+  <a class="nav-link" href="#rubber">橡膠</a>
+  <a class="nav-link" href="#compare">比較重點</a>
+  <a class="nav-link" href="#quiz">練習題</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-pill">高中化學 · 聚合物 Polymers</div>
+  <h1>聚合物完整複習</h1>
+  <p>每種聚合物均含學名、俗名、化學式、結構、回收標誌<br>以及單體的完整資訊、用途與特性。共 16 種聚合物。</p>
+</div>
+
+<main>
+
+<!-- ══════ 1. OVERVIEW ══════ -->
+<div id="overview" class="chapter">
+  <div class="ch-inner">
+    <div class="ch-title">📋 所有聚合物快速對照</div>
+    <div class="ch-sub">16 種聚合物 · 學名 / 俗名 / 化學式 / 類型 / 單體 / 回收 / 用途</div>
+  </div>
+</div>
+<div class="ov-wrap rv">
+<table>
+<thead><tr><th>學名</th><th>俗名/縮寫</th><th>化學式</th><th>類型</th><th>單體（學名）</th><th>回收</th><th>主要用途</th></tr></thead>
+<tbody>
+<tr><td>聚乙烯</td><td><span class="es">PE</span></td><td><span class="ms">(C₂H₄)ₙ</span></td><td><span class="ta">加成</span></td><td>乙烯</td><td style="text-align:center;font-weight:700">2/4</td><td>保鮮膜、塑膠袋、電線包覆</td></tr>
+<tr><td>聚丙烯</td><td><span class="es">PP</span></td><td><span class="ms">(C₃H₆)ₙ</span></td><td><span class="ta">加成</span></td><td>丙烯</td><td style="text-align:center;font-weight:700">5</td><td>奶瓶、塑膠杯、降落傘</td></tr>
+<tr><td>聚氯乙烯</td><td><span class="es">PVC</span></td><td><span class="ms">(C₂H₃Cl)ₙ</span></td><td><span class="ta">加成</span></td><td>氯乙烯</td><td style="text-align:center;font-weight:700;color:var(--red)">3</td><td>雨衣、水管、電線絕緣</td></tr>
+<tr><td>聚苯乙烯</td><td><span class="es">PS / 保麗龍</span></td><td><span class="ms">(C₈H₈)ₙ</span></td><td><span class="ta">加成</span></td><td>苯乙烯</td><td style="text-align:center;font-weight:700">6</td><td>保麗龍、容器、包裝材</td></tr>
+<tr><td>聚丙烯腈</td><td><span class="es">PAN / 奧綸</span></td><td><span class="ms">(C₃H₃N)ₙ</span></td><td><span class="ta">加成</span></td><td>丙烯腈</td><td style="text-align:center;font-weight:700">7</td><td>人造羊毛、地毯、帆布</td></tr>
+<tr><td>聚四氟乙烯</td><td><span class="es">PTFE / 特夫綸 / 鐵氟龍</span></td><td><span class="ms">(C₂F₄)ₙ</span></td><td><span class="ta">加成</span></td><td>四氟乙烯</td><td style="text-align:center;font-weight:700">7</td><td>不沾鍋、軸承、代用血管</td></tr>
+<tr><td>聚甲基丙烯酸甲酯</td><td><span class="es">PMMA / 壓克力</span></td><td><span class="ms">(C₅H₈O₂)ₙ</span></td><td><span class="ta">加成</span></td><td>甲基丙烯酸甲酯</td><td style="text-align:center;font-weight:700">7</td><td>廣告招牌、鏡片、義肢</td></tr>
+<tr><td>聚對苯二甲酸乙二酯</td><td><span class="es">PET / 達克綸</span></td><td><span class="ms">酯鍵 –COO–</span></td><td><span class="tc">縮合</span></td><td>對苯二甲酸＋乙二醇</td><td style="text-align:center;font-weight:700;color:var(--green)">1</td><td>寶特瓶、防皺衣物</td></tr>
+<tr><td>聚乳酸</td><td><span class="es">PLA</span></td><td><span class="ms">酯鍵 –COO–</span></td><td><span class="tc">縮合</span></td><td>乳酸（自縮合）</td><td style="text-align:center;font-weight:700">7</td><td>免洗餐具、手術縫線、骨板</td></tr>
+<tr><td>聚己二醯己二胺</td><td><span class="es">Nylon-66 / 耐綸-66</span></td><td><span class="ms">醯胺鍵 –CONH–</span></td><td><span class="tc">縮合</span></td><td>1,6-己二胺＋1,6-己二酸</td><td style="text-align:center">—</td><td>釣線、降落傘、飛行服</td></tr>
+<tr><td>聚己醯胺</td><td><span class="es">Nylon-6 / 耐綸-6</span></td><td><span class="ms">醯胺鍵 –CONH–</span></td><td><span class="tc">縮合（開環）</span></td><td>己內醯胺</td><td style="text-align:center">—</td><td>釣線、尼龍繩、衣物纖維</td></tr>
+<tr><td>聚異戊二烯</td><td><span class="es">天然橡膠</span></td><td><span class="ms">(C₅H₈)ₙ</span></td><td><span class="tr">加成（天然）</span></td><td>異戊二烯</td><td style="text-align:center">—</td><td>輪胎、雨衣、手套</td></tr>
+<tr><td>聚丁二烯橡膠</td><td><span class="es">BR / 丁橡膠</span></td><td><span class="ms">(C₄H₆)ₙ</span></td><td><span class="tr">加成（合成）</span></td><td>1,3-丁二烯</td><td style="text-align:center">—</td><td>輪胎材料</td></tr>
+<tr><td>聚氯丁二烯橡膠</td><td><span class="es">CR / 新平橡膠 / Neoprene</span></td><td><span class="ms">(C₄H₅Cl)ₙ</span></td><td><span class="tr">加成（合成）</span></td><td>2-氯-1,3-丁二烯</td><td style="text-align:center">—</td><td>電纜、輸油管、帳篷</td></tr>
+<tr><td>苯乙烯-丁二烯共聚橡膠</td><td><span class="es">SBR / 丁苯橡膠</span></td><td><span class="ms">共聚物</span></td><td><span class="tr">加成共聚（合成）</span></td><td>1,3-丁二烯＋苯乙烯</td><td style="text-align:center">—</td><td>輪胎、球鞋、橡皮管</td></tr>
+<tr><td>聚二甲基矽氧烷</td><td><span class="es">PDMS / 矽橡膠 / Silicone</span></td><td><span class="ms">Si–O 主鏈</span></td><td><span class="tr">縮合（合成）</span></td><td>二羥二甲基矽烷</td><td style="text-align:center">—</td><td>防水膠條、廚具、醫材</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- ══════ 2. ADDITION ══════ -->
+<div id="addition" class="chapter">
+  <div class="ch-inner">
+    <div class="ch-title">⚡ 加成聚合物</div>
+    <div class="ch-sub">烯類單體 C=C 斷裂加成 · 無副產物 · 共 7 種</div>
+  </div>
+</div>
+
+<!-- PE -->
+<div class="pcard rv">
+  <div class="pcard-top">
+    <div class="pcard-ident">
+      <div class="zh">聚乙烯</div><div class="nick">俗名：PE</div><div class="en">Polyethylene</div>
+      <span class="fbadge">–(CH₂–CH₂)ₙ–　　(C₂H₄)ₙ</span>
+    </div>
+    <div class="pcard-rec"><div class="r-sym">♻</div><div class="r-num" style="color:var(--cyan)">2/4</div><div class="r-code">HDPE/LDPE</div></div>
+  </div>
+  <div class="pcard-grid">
+    <div class="pcell"><div class="clabel">聚合物結構</div><div class="sbox">  H   H
+  |   |
+–(C – C)ₙ–
+  |   |
+  H   H
+
+–(CH₂–CH₂)ₙ–</div></div>
+    <div class="pcell"><div class="clabel">組成單體</div>
+      <div class="mname">學名：<strong>乙烯</strong></div><div class="mnick">俗名：Ethylene</div>
+      <div class="mform">C₂H₄　分子量 28</div>
+      <div class="mbox">H   H
+ \ /
+  C=C
+ / \
+H   H
+CH₂=CH₂</div></div>
+    <div class="pcell"><div class="clabel">用途</div><div class="tags"><span class="tag">保鮮膜</span><span class="tag">塑膠袋</span><span class="tag">塑膠瓶（HDPE）</span><span class="tag">電線包覆層</span></div></div>
+    <div class="pcell"><div class="clabel">特性</div><div class="itext">HDPE（高密度，標誌<span class="hlc">2</span>）質硬不透明；LDPE（低密度，標誌<span class="hlc">4</span>）質軟透明有彈性。化學惰性，耐酸鹼，不易溶於一般溶劑。</div></div>
+  </div>
+  <div class="pnote"><strong>聚合反應：</strong>n CH₂=CH₂ → –(CH₂–CH₂)ₙ–　無副產物脫去</div>
+</div>
+
+<!-- PP -->
+<div class="pcard rv">
+  <div class="pcard-top">
+    <div class="pcard-ident">
+      <div class="zh">聚丙烯</div><div class="nick">俗名：PP</div><div class="en">Polypropylene</div>
+      <span class="fbadge">–(CH₂–CHCH₃)ₙ–　　(C₃H₆)ₙ</span>
+    </div>
+    <div class="pcard-rec"><div class="r-sym">♻</div><div class="r-num" style="color:var(--green)">5</div><div class="r-code">PP</div></div>
+  </div>
+  <div class="pcard-grid">
+    <div class="pcell"><div class="clabel">聚合物結構</div><div class="sbox">  H  CH₃
+  |   |
+–(C – C)ₙ–
+  |   |
+  H   H
+
+–(CH₂–CH(CH₃))ₙ–</div></div>
+    <div class="pcell"><div class="clabel">組成單體</div>
+      <div class="mname">學名：<strong>丙烯</strong></div><div class="mnick">俗名：Propylene / Propene</div>
+      <div class="mform">C₃H₆　分子量 42</div>
+      <div class="mbox">CH₃
+ |
+CH₂=CH
+CH₂=CH–CH₃</div></div>
+    <div class="pcell"><div class="clabel">用途</div><div class="tags"><span class="tag">奶瓶</span><span class="tag">塑膠杯</span><span class="tag">降落傘</span><span class="tag">人造皮</span><span class="tag">繩索</span></div></div>
+    <div class="pcell"><div class="clabel">特性</div><div class="itext">耐熱性佳（可耐 100°C 以上），<span class="hlg">最輕的通用塑膠之一</span>。耐化學腐蝕，機械強度高，<span class="hlc">可裝熱飲、微波加熱</span>。</div></div>
+  </div>
+  <div class="pnote"><strong>聚合反應：</strong>n CH₂=CH–CH₃ → –(CH₂–CH(CH₃))ₙ–</div>
+</div>
+
+<!-- PVC -->
+<div class="pcard rv">
+  <div class="pcard-top">
+    <div class="pcard-ident">
+      <div class="zh">聚氯乙烯</div><div class="nick">俗名：PVC</div><div class="en">Polyvinyl Chloride</div>
+      <span class="fbadge">–(CH₂–CHCl)ₙ–　　(C₂H₃Cl)ₙ</span>
+    </div>
+    <div class="pcard-rec"><div class="r-sym">♻</div><div class="r-num" style="color:var(--red)">3</div><div class="r-code">PVC</div></div>
+  </div>
+  <div class="pcard-grid">
+    <div class="pcell"><div class="clabel">聚合物結構</div><div class="sbox">  H  Cl
+  |   |
+–(C – C)ₙ–
+  |   |
+  H   H
+
+–(CH₂–CHCl)ₙ–</div></div>
+    <div class="pcell"><div class="clabel">組成單體</div>
+      <div class="mname">學名：<strong>氯乙烯</strong></div><div class="mnick">俗名：Vinyl chloride</div>
+      <div class="mform">C₂H₃Cl　分子量 62.5</div>
+      <div class="mbox">H   Cl
+ \ /
+  C=C
+ / \
+H   H
+CH₂=CH–Cl</div></div>
+    <div class="pcell"><div class="clabel">用途</div><div class="tags"><span class="tag">雨衣</span><span class="tag">水管</span><span class="tag">電線絕緣層</span><span class="tag">塑膠地板</span><span class="tag">人造革</span></div></div>
+    <div class="pcell"><div class="clabel">特性</div><div class="itext">硬PVC質硬；軟PVC加塑化劑後柔軟。<span class="hl">燃燒產生有毒 HCl 氣體</span>，不可用於食品包裝。耐水，加工性佳但熱穩定性較差。</div></div>
+  </div>
+  <div class="pnote"><strong>⚠️ 警告：</strong>3 號 PVC 含氯，焚燒產生 HCl 甚至戴奧辛，屬高危廢棄物。</div>
+</div>
+
+<!-- PS -->
+<div class="pcard rv">
+  <div class="pcard-top">
+    <div class="pcard-ident">
+      <div class="zh">聚苯乙烯</div><div class="nick">俗名：PS / 保麗龍（發泡型）</div><div class="en">Polystyrene</div>
+      <span class="fbadge">–(CH₂–CH(C₆H₅))ₙ–　　(C₈H₈)ₙ</span>
+    </div>
+    <div class="pcard-rec"><div class="r-sym">♻</div><div class="r-num" style="color:var(--orange)">6</div><div class="r-code">PS</div></div>
+  </div>
+  <div class="pcard-grid">
+    <div class="pcell"><div class="clabel">聚合物結構</div><div class="sbox">  H  C₆H₅
+  |   |
+–(C – C)ₙ–
+  |   |
+  H   H
+
+–(CH₂–CH(C₆H₅))ₙ–
+（側鏈含苯環）</div></div>
+    <div class="pcell"><div class="clabel">組成單體</div>
+      <div class="mname">學名：<strong>苯乙烯</strong></div><div class="mnick">俗名：Styrene / Vinylbenzene</div>
+      <div class="mform">C₈H₈　分子量 104</div>
+      <div class="mbox">CH₂=CH
+     |
+   (苯環 C₆H₅)
+CH₂=CH–C₆H₅</div></div>
+    <div class="pcell"><div class="clabel">用途</div><div class="tags"><span class="tag">容器瓶</span><span class="tag">保麗龍（發泡PS）</span><span class="tag">包裝材料</span><span class="tag">免洗碗盤</span></div></div>
+    <div class="pcell"><div class="clabel">特性</div><div class="itext">質脆，耐熱差（約80°C軟化）。<span class="hlo">發泡→保麗龍：</span>質輕隔熱，體積98%為空氣。<span class="hl">不耐有機溶劑</span>（酒精、丙酮等）。</div></div>
+  </div>
+  <div class="pnote"><strong>聚合反應：</strong>n CH₂=CH–C₆H₅ → –(CH₂–CH(C₆H₅))ₙ–　含苯環但仍為加成聚合！</div>
+</div>
+
+<!-- PAN -->
+<div class="pcard rv">
+  <div class="pcard-top">
+    <div class="pcard-ident">
+      <div class="zh">聚丙烯腈</div><div class="nick">俗名：PAN / 奧綸（Orlon）</div><div class="en">Polyacrylonitrile</div>
+      <span class="fbadge">–(CH₂–CH(CN))ₙ–　　(C₃H₃N)ₙ</span>
+    </div>
+    <div class="pcard-rec"><div class="r-sym">♻</div><div class="r-num" style="color:var(--muted)">7</div><div class="r-code">OTHER</div></div>
+  </div>
+  <div class="pcard-grid">
+    <div class="pcell"><div class="clabel">聚合物結構</div><div class="sbox">  H  CN
+  |   |
+–(C – C)ₙ–
+  |   |
+  H   H
+
+–(CH₂–CH(CN))ₙ–
+（側鏈含氰基 –C≡N）</div></div>
+    <div class="pcell"><div class="clabel">組成單體</div>
+      <div class="mname">學名：<strong>丙烯腈</strong></div><div class="mnick">俗名：Acrylonitrile</div>
+      <div class="mform">C₃H₃N　分子量 53</div>
+      <div class="mbox">CH₂=CH–C≡N
+（含氰基 –CN）</div></div>
+    <div class="pcell"><div class="clabel">用途</div><div class="tags"><span class="tag">人造羊毛（奧綸）</span><span class="tag">地毯</span><span class="tag">帳篷</span><span class="tag">帆布</span></div></div>
+    <div class="pcell"><div class="clabel">特性</div><div class="itext">柔軟質輕，<span class="hlg">保溫性類似羊毛</span>，耐酸鹼性佳。含 –CN 燃燒有毒。可與其他單體共聚（如 ABS 工程塑膠）。</div></div>
+  </div>
+  <div class="pnote"><strong>聚合反應：</strong>n CH₂=CH–CN → –(CH₂–CH(CN))ₙ–</div>
+</div>
+
+<!-- PTFE -->
+<div class="pcard rv">
+  <div class="pcard-top">
+    <div class="pcard-ident">
+      <div class="zh">聚四氟乙烯</div><div class="nick">俗名：PTFE / 特夫綸（Teflon）/ 鐵氟龍 / 塑膠王</div><div class="en">Polytetrafluoroethylene</div>
+      <span class="fbadge">–(CF₂–CF₂)ₙ–　　(C₂F₄)ₙ</span>
+    </div>
+    <div class="pcard-rec"><div class="r-sym">♻</div><div class="r-num" style="color:var(--muted)">7</div><div class="r-code">OTHER</div></div>
+  </div>
+  <div class="pcard-grid">
+    <div class="pcell"><div class="clabel">聚合物結構</div><div class="sbox">  F   F
+  |   |
+–(C – C)ₙ–
+  |   |
+  F   F
+
+–(CF₂–CF₂)ₙ–
+（PE 的 H 全換成 F）</div></div>
+    <div class="pcell"><div class="clabel">組成單體</div>
+      <div class="mname">學名：<strong>四氟乙烯</strong></div><div class="mnick">俗名：Tetrafluoroethylene (TFE)</div>
+      <div class="mform">C₂F₄　分子量 100</div>
+      <div class="mbox">F   F
+ \ /
+  C=C
+ / \
+F   F
+CF₂=CF₂</div></div>
+    <div class="pcell"><div class="clabel">用途</div><div class="tags"><span class="tag">不沾鍋塗層</span><span class="tag">軸承</span><span class="tag">代用血管</span><span class="tag">墊片</span><span class="tag">Gore-Tex 防水布</span></div></div>
+    <div class="pcell"><div class="clabel">特性</div><div class="itext"><span class="hlg">摩擦係數極低</span>（已知固體最低），<span class="hlg">幾乎不溶於任何溶劑</span>。耐溫 −200°C～260°C，耐強酸強鹼，C–F 鍵能大，稱「塑膠王」。</div></div>
+  </div>
+  <div class="pnote"><strong>聚合反應：</strong>n CF₂=CF₂ → –(CF₂–CF₂)ₙ–　結構與 PE 相同，差別只在 H 全換成 F。</div>
+</div>
+
+<!-- PMMA -->
+<div class="pcard rv">
+  <div class="pcard-top">
+    <div class="pcard-ident">
+      <div class="zh">聚甲基丙烯酸甲酯</div><div class="nick">俗名：PMMA / 壓克力（Acrylic）/ 有機玻璃</div><div class="en">Polymethyl Methacrylate</div>
+      <span class="fbadge">–(CH₂–C(CH₃)(COOCH₃))ₙ–　　(C₅H₈O₂)ₙ</span>
+    </div>
+    <div class="pcard-rec"><div class="r-sym">♻</div><div class="r-num" style="color:var(--muted)">7</div><div class="r-code">OTHER</div></div>
+  </div>
+  <div class="pcard-grid">
+    <div class="pcell"><div class="clabel">聚合物結構</div><div class="sbox">  H    CH₃
+  |     |
+–(C  –  C)ₙ–
+  |     |
+  H  COOCH₃
+
+–(CH₂–C(CH₃)(COOCH₃))ₙ–</div></div>
+    <div class="pcell"><div class="clabel">組成單體</div>
+      <div class="mname">學名：<strong>甲基丙烯酸甲酯</strong>（2-甲基丙烯酸甲酯）</div><div class="mnick">俗名：Methyl methacrylate (MMA)</div>
+      <div class="mform">C₅H₈O₂　分子量 100</div>
+      <div class="mbox">   CH₃
+    |
+CH₂=C–COOCH₃
+（含酯基 –COOCH₃）</div></div>
+    <div class="pcell"><div class="clabel">用途</div><div class="tags"><span class="tag">廣告招牌</span><span class="tag">鏡片</span><span class="tag">人體義肢</span><span class="tag">保齡球</span><span class="tag">光纖導光</span><span class="tag">水族箱</span></div></div>
+    <div class="pcell"><div class="clabel">特性</div><div class="itext"><span class="hlc">透明度極高</span>（透光率 92%，優於玻璃），質輕（密度約玻璃一半）。耐紫外線，耐候性佳。可導光，用於光纖。不耐丙酮等有機溶劑。</div></div>
+  </div>
+  <div class="pnote"><strong>聚合反應：</strong>n CH₂=C(CH₃)COOCH₃ → –(CH₂–C(CH₃)(COOCH₃))ₙ–</div>
+</div>
+
+<!-- ══════ 3. CONDENSATION ══════ -->
+<div id="condensation" class="chapter">
+  <div class="ch-inner">
+    <div class="ch-title">🔗 縮合聚合物</div>
+    <div class="ch-sub">官能基反應脫去小分子（H₂O 或 HCl）· 共 4 種</div>
+  </div>
+</div>
+
+<div class="cat-row"><span class="cat-pill pill-cond">聚酯類 Polyesters — 酯鍵 –COO–</span></div>
+
+<!-- PET -->
+<div class="pcard rv">
+  <div class="pcard-top">
+    <div class="pcard-ident">
+      <div class="zh">聚對苯二甲酸乙二酯</div><div class="nick">俗名：PET / 達克綸（Dacron）</div><div class="en">Polyethylene Terephthalate</div>
+      <span class="fbadge">含酯鍵 –CO–O–　　回收標誌 1</span>
+    </div>
+    <div class="pcard-rec"><div class="r-sym">♻</div><div class="r-num" style="color:var(--green)">1</div><div class="r-code">PET</div></div>
+  </div>
+  <div class="pcard-grid">
+    <div class="pcell"><div class="clabel">聚合物結構（含酯鍵）</div><div class="sbox">HO–[CO–⬡–CO–O–CH₂CH₂–O]ₙ–H
+
+重複單元：
+–CO–⬡–CO–O–CH₂CH₂–O–
+  ↑苯環（para）  ↑酯鍵</div></div>
+    <div class="pcell"><div class="clabel">組成單體（兩種）</div>
+      <div class="mname">① 學名：<strong>對苯二甲酸</strong>（二元羧酸）</div><div class="mnick">Terephthalic acid (TPA)</div>
+      <div class="mform">C₈H₆O₄　含兩個 –COOH</div>
+      <div class="mbox">HOOC–⬡–COOH（para 位）</div>
+      <div class="mname" style="margin-top:.55rem">② 學名：<strong>乙二醇</strong>（二元醇）</div><div class="mnick">Ethylene glycol</div>
+      <div class="mform">C₂H₆O₂　含兩個 –OH</div>
+      <div class="mbox">HO–CH₂–CH₂–OH</div></div>
+    <div class="pcell"><div class="clabel">用途</div><div class="tags"><span class="tag">寶特瓶</span><span class="tag">防皺衣物布料（達克綸）</span><span class="tag">磁帶</span><span class="tag tag-g">回收→再製聚酯纖維</span></div></div>
+    <div class="pcell"><div class="clabel">特性</div><div class="itext"><span class="hlg">防溼、防皺</span>，強度高，透明度佳。寶特瓶（1號）<span class="hlc">可回收</span>再製為環保衣。不耐強酸強鹼（酯鍵可水解）。</div></div>
+  </div>
+  <div class="pnote"><strong>縮合反應：</strong>n HOOC–⬡–COOH ＋ n HO–CH₂CH₂–OH →（△）→ HO–[CO–⬡–CO–O–CH₂CH₂–O]ₙ–H ＋ (2n–1) H₂O</div>
+</div>
+
+<!-- PLA -->
+<div class="pcard rv">
+  <div class="pcard-top">
+    <div class="pcard-ident">
+      <div class="zh">聚乳酸</div><div class="nick">俗名：PLA / 生物可降解塑膠</div><div class="en">Polylactic Acid</div>
+      <span class="fbadge">含酯鍵 –CO–O–　　可生物降解</span>
+    </div>
+    <div class="pcard-rec"><div class="r-sym">♻</div><div class="r-num" style="color:var(--muted)">7</div><div class="r-code">OTHER</div></div>
+  </div>
+  <div class="pcard-grid">
+    <div class="pcell"><div class="clabel">聚合物結構（含酯鍵）</div><div class="sbox">H–[O–CH(CH₃)–CO]ₙ–OH
+
+重複單元：
+–O–CH(CH₃)–C(=O)–
+      |
+     CH₃</div></div>
+    <div class="pcell"><div class="clabel">組成單體（一種，自縮合）</div>
+      <div class="mname">學名：<strong>乳酸（2-羥基丙酸）</strong></div><div class="mnick">Lactic acid</div>
+      <div class="mform">C₃H₆O₃　分子量 90</div>
+      <div class="mbox">HO–CH(CH₃)–COOH
+
+同時含：
+  –OH（羥基）→ 形成酯鍵
+  –COOH（羧基）→ 形成酯鍵
+∴ 一種單體即可自縮合</div></div>
+    <div class="pcell"><div class="clabel">用途</div><div class="tags"><span class="tag">免洗餐具</span><span class="tag">手術縫線</span><span class="tag">骨科固定骨板</span><span class="tag">3D 列印耗材</span></div></div>
+    <div class="pcell"><div class="clabel">特性</div><div class="itext"><span class="hlg">可生物降解</span>，在自然環境中緩慢水解。體內亦可水解，<span class="hlc">手術縫線和骨板不需手術取出</span>。由玉米澱粉等發酵製得，屬生質塑膠。</div></div>
+  </div>
+  <div class="pnote"><strong>縮合反應：</strong>n HO–CH(CH₃)–COOH → H–[O–CH(CH₃)–CO]ₙ–OH ＋ (n–1) H₂O</div>
+</div>
+
+<div class="cat-row" style="margin-top:2rem"><span class="cat-pill pill-cond">聚醯胺類 Polyamides（耐綸 Nylon）— 醯胺鍵 –CO–NH–</span></div>
+
+<!-- Nylon-66 -->
+<div class="pcard rv">
+  <div class="pcard-top">
+    <div class="pcard-ident">
+      <div class="zh">聚己二醯己二胺（耐綸-66）</div><div class="nick">俗名：尼龍-66 / Nylon-66</div><div class="en">Polyhexamethylene adipamide</div>
+      <span class="fbadge">含醯胺鍵 –CO–NH–</span>
+    </div>
+    <div class="pcard-rec"><div class="r-sym">🧵</div><div class="r-num" style="color:var(--violet);font-size:.9rem">纖維</div><div class="r-code">PA-66</div></div>
+  </div>
+  <div class="pcard-grid">
+    <div class="pcell"><div class="clabel">聚合物結構（含醯胺鍵）</div><div class="sbox">H–[NH–(CH₂)₆–NH–CO–(CH₂)₄–CO]ₙ–OH
+      ↑醯胺鍵               ↑醯胺鍵
+
+鏈間 N–H···O=C 氫鍵使強度高</div></div>
+    <div class="pcell"><div class="clabel">組成單體（兩種，各 6 碳）</div>
+      <div class="mname">① 學名：<strong>1,6-己二胺</strong>（含 2 個 –NH₂）</div><div class="mnick">Hexamethylenediamine (HMDA)</div>
+      <div class="mform">C₆H₁₆N₂　6 個碳</div>
+      <div class="mbox">H₂N–(CH₂)₆–NH₂</div>
+      <div class="mname" style="margin-top:.55rem">② 學名：<strong>1,6-己二酸</strong>（含 2 個 –COOH）</div><div class="mnick">Adipic acid（俗名：己二酸）</div>
+      <div class="mform">C₆H₁₀O₄　6 個碳</div>
+      <div class="mbox">HOOC–(CH₂)₄–COOH</div></div>
+    <div class="pcell"><div class="clabel">用途</div><div class="tags"><span class="tag">釣線</span><span class="tag">尼龍繩</span><span class="tag">降落傘</span><span class="tag">飛行服</span><span class="tag">絲襪</span><span class="tag">工業零件</span></div></div>
+    <div class="pcell"><div class="clabel">特性</div><div class="itext">鏈間醯胺鍵形成<span class="hlg">氫鍵</span>，強度高、耐磨。「66」= 兩種單體<span class="hlc">各含 6 個碳</span>。可用二醯氯代替二酸（副產物改為 HCl）。</div></div>
+  </div>
+  <div class="pnote"><strong>縮合反應：</strong>n H₂N–(CH₂)₆–NH₂ ＋ n HOOC–(CH₂)₄–COOH → H–[NH–(CH₂)₆–NHCO–(CH₂)₄–CO]ₙ–OH ＋ (2n–1) H₂O</div>
+</div>
+
+<!-- Nylon-6 -->
+<div class="pcard rv">
+  <div class="pcard-top">
+    <div class="pcard-ident">
+      <div class="zh">聚己醯胺（耐綸-6）</div><div class="nick">俗名：尼龍-6 / Nylon-6 / 卡普龍</div><div class="en">Polycaprolactam</div>
+      <span class="fbadge">含醯胺鍵 –CO–NH–　　開環縮聚</span>
+    </div>
+    <div class="pcard-rec"><div class="r-sym">🧵</div><div class="r-num" style="color:var(--violet);font-size:.9rem">纖維</div><div class="r-code">PA-6</div></div>
+  </div>
+  <div class="pcard-grid">
+    <div class="pcell"><div class="clabel">聚合物結構（含醯胺鍵）</div><div class="sbox">H–[NH–(CH₂)₅–CO]ₙ–OH
+
+重複單元（6 碳）：
+–NH–(CH₂)₅–CO–
+  ↑醯胺鍵</div></div>
+    <div class="pcell"><div class="clabel">組成單體（僅一種，開環）</div>
+      <div class="mname">學名：<strong>己內醯胺</strong>（6 員環內醯胺）</div><div class="mnick">Caprolactam</div>
+      <div class="mform">C₆H₁₁NO　分子量 113</div>
+      <div class="mbox">    O   H
+    ‖   |
+    C – N
+   /       \
+(CH₂)₅（六員環）
+
+加水並加熱→醯胺鍵斷裂開環
+→ H₂N–(CH₂)₅–COOH
+→ 再縮合聚合</div></div>
+    <div class="pcell"><div class="clabel">用途</div><div class="tags"><span class="tag">釣線</span><span class="tag">尼龍繩</span><span class="tag">衣物纖維</span><span class="tag">齒輪</span><span class="tag">軸承</span></div></div>
+    <div class="pcell"><div class="clabel">特性</div><div class="itext"><span class="hl">只需一種單體</span>（己內醯胺），先開環再縮合。韌性強、耐磨、耐疲勞。「6」= 重複單元含 <span class="hlc">6 個碳</span>。吸水性稍高於耐綸-66。</div></div>
+  </div>
+  <div class="pnote"><strong>反應步驟：</strong>① 己內醯胺 ＋ H₂O →（加熱）→ H₂N–(CH₂)₅–COOH（開環）　② n H₂N–(CH₂)₅–COOH → H–[NH–(CH₂)₅–CO]ₙ–OH ＋ (n–1) H₂O</div>
+</div>
+
+<!-- ══════ 4. RUBBER ══════ -->
+<div id="rubber" class="chapter">
+  <div class="ch-inner">
+    <div class="ch-title">🌿 橡膠</div>
+    <div class="ch-sub">天然橡膠與合成橡膠 · 共 5 種</div>
+  </div>
+</div>
+
+<div class="cat-row"><span class="cat-pill pill-rub">天然橡膠 Natural Rubber</span></div>
+
+<!-- 天然橡膠 -->
+<div class="pcard rv">
+  <div class="pcard-top">
+    <div class="pcard-ident">
+      <div class="zh">聚異戊二烯（天然橡膠）</div><div class="nick">俗名：天然橡膠 / Natural Rubber / 生橡膠</div><div class="en">cis-Polyisoprene</div>
+      <span class="fbadge">(C₅H₈)ₙ　　順式（cis）結構　　來源：橡膠樹</span>
+    </div>
+    <div class="pcard-rec"><div class="r-sym">🌳</div><div class="r-num" style="color:var(--green);font-size:.85rem">天然</div><div class="r-code">橡膠樹膠乳</div></div>
+  </div>
+  <div class="pcard-grid">
+    <div class="pcell"><div class="clabel">聚合物結構（1,4-加成，保留 C=C）</div><div class="sbox">–(CH₂–C(CH₃)=CH–CH₂)ₙ–
+
+重複單元：
+      CH₃
+       |
+–CH₂–C=CH–CH₂–
+（cis：CH₃ 與 CH₂ 在雙鍵同側）</div></div>
+    <div class="pcell"><div class="clabel">組成單體</div>
+      <div class="mname">學名：<strong>2-甲基-1,3-丁二烯</strong></div><div class="mnick">俗名：異戊二烯（Isoprene）</div>
+      <div class="mform">C₅H₈　分子量 68</div>
+      <div class="mbox">      CH₃
+       |
+CH₂=C–CH=CH₂
+
+（共軛二烯，含甲基取代）</div></div>
+    <div class="pcell"><div class="clabel">用途（加硫後）</div><div class="tags"><span class="tag">輪胎</span><span class="tag">雨衣</span><span class="tag">鞋底</span><span class="tag">橡皮管</span><span class="tag">手套</span><span class="tag tag-g">硬橡膠（S 30~50%）→鋼筆桿</span></div></div>
+    <div class="pcell"><div class="clabel">特性</div><div class="itext"><strong>生橡膠：</strong>受熱軟黏，遇冷硬脆，不實用。<br><strong>加硫（8% S）：</strong><span class="hlg">S–S 硫橋形成網狀</span>，彈性大增，耐拉伸，外力消失後恢復。<br><strong>硬橡膠（S 30~50%）：</strong>大量交聯，質硬不變形。</div></div>
+  </div>
+  <div class="pnote"><strong>來源：</strong>割開巴西橡膠樹樹皮，流出膠乳（Latex）。加硫原理：硫插入鏈間形成多硫橋（–Sₓ–），線型→網狀立體結構。</div>
+</div>
+
+<div class="cat-row" style="margin-top:2rem"><span class="cat-pill pill-rub">合成橡膠 Synthetic Rubber</span></div>
+
+<!-- BR -->
+<div class="pcard rv">
+  <div class="pcard-top">
+    <div class="pcard-ident">
+      <div class="zh">聚丁二烯橡膠</div><div class="nick">俗名：BR / 丁橡膠</div><div class="en">Polybutadiene Rubber</div>
+      <span class="fbadge">–(CH₂–CH=CH–CH₂)ₙ–　　(C₄H₆)ₙ</span>
+    </div>
+    <div class="pcard-rec"><div class="r-sym">⚙</div><div class="r-num" style="color:var(--green);font-size:.85rem">合成</div><div class="r-code">BR</div></div>
+  </div>
+  <div class="pcard-grid">
+    <div class="pcell"><div class="clabel">聚合物結構（1,4-加成）</div><div class="sbox">–(CH₂–CH=CH–CH₂)ₙ–
+（保留 C=C 雙鍵）</div></div>
+    <div class="pcell"><div class="clabel">組成單體</div>
+      <div class="mname">學名：<strong>1,3-丁二烯</strong></div><div class="mnick">俗名：Butadiene</div>
+      <div class="mform">C₄H₆　分子量 54</div>
+      <div class="mbox">CH₂=CH–CH=CH₂
+H₂C=HC–CH=CH₂</div></div>
+    <div class="pcell"><div class="clabel">用途</div><div class="tags"><span class="tag">輪胎材料（胎面耐磨）</span><span class="tag">高耐磨製品</span></div></div>
+    <div class="pcell"><div class="clabel">特性</div><div class="itext"><span class="hlg">耐磨性優於天然橡膠</span>，回彈性佳，耐低溫性好。耐油性差。常與苯乙烯共聚形成 SBR（丁苯橡膠）。</div></div>
+  </div>
+</div>
+
+<!-- Neoprene -->
+<div class="pcard rv">
+  <div class="pcard-top">
+    <div class="pcard-ident">
+      <div class="zh">聚氯丁二烯橡膠</div><div class="nick">俗名：CR / 新平橡膠 / 氯丁橡膠 / Neoprene</div><div class="en">Polychloroprene Rubber</div>
+      <span class="fbadge">–(CH₂–CCl=CH–CH₂)ₙ–　　(C₄H₅Cl)ₙ</span>
+    </div>
+    <div class="pcard-rec"><div class="r-sym">⚙</div><div class="r-num" style="color:var(--green);font-size:.85rem">合成</div><div class="r-code">CR</div></div>
+  </div>
+  <div class="pcard-grid">
+    <div class="pcell"><div class="clabel">聚合物結構（1,4-加成）</div><div class="sbox">–(CH₂–CCl=CH–CH₂)ₙ–
+（保留 C=C，含 Cl 取代）</div></div>
+    <div class="pcell"><div class="clabel">組成單體</div>
+      <div class="mname">學名：<strong>2-氯-1,3-丁二烯</strong></div><div class="mnick">俗名：氯丁二烯 / Chloroprene</div>
+      <div class="mform">C₄H₅Cl　分子量 88.5</div>
+      <div class="mbox">      Cl
+       |
+CH₂=C–CH=CH₂
+（2 號碳帶 Cl 取代）</div></div>
+    <div class="pcell"><div class="clabel">用途</div><div class="tags"><span class="tag">電線電纜</span><span class="tag">輸油管</span><span class="tag">帳篷布</span><span class="tag">橡皮救生艇</span><span class="tag">潛水衣</span></div></div>
+    <div class="pcell"><div class="clabel">特性</div><div class="itext"><span class="hlg">耐油、耐熱、耐候性</span>均優於天然橡膠。阻燃性佳（含 Cl），不易點燃。耐臭氧、耐紫外線，戶外壽命長。</div></div>
+  </div>
+</div>
+
+<!-- SBR -->
+<div class="pcard rv">
+  <div class="pcard-top">
+    <div class="pcard-ident">
+      <div class="zh">苯乙烯-丁二烯共聚橡膠（丁苯橡膠）</div><div class="nick">俗名：SBR / 丁苯橡膠</div><div class="en">Styrene-Butadiene Rubber</div>
+      <span class="fbadge">共聚物　　加成共聚合</span>
+    </div>
+    <div class="pcard-rec"><div class="r-sym">⚙</div><div class="r-num" style="color:var(--green);font-size:.85rem">合成</div><div class="r-code">SBR</div></div>
+  </div>
+  <div class="pcard-grid">
+    <div class="pcell"><div class="clabel">聚合物結構（無規共聚）</div><div class="sbox">–[CH₂–CH(C₆H₅)]ₓ–[CH₂–CH=CH–CH₂]ᵧ–
+  苯乙烯段↑              ↑丁二烯段
+（x:y ≈ 1:3，無規共聚物）</div></div>
+    <div class="pcell"><div class="clabel">組成單體（兩種，加成共聚）</div>
+      <div class="mname">① 學名：<strong>苯乙烯</strong></div><div class="mnick">Styrene　C₈H₈</div>
+      <div class="mbox">CH₂=CH–C₆H₅</div>
+      <div class="mname" style="margin-top:.5rem">② 學名：<strong>1,3-丁二烯</strong></div><div class="mnick">Butadiene　C₄H₆</div>
+      <div class="mbox">CH₂=CH–CH=CH₂</div></div>
+    <div class="pcell"><div class="clabel">用途</div><div class="tags"><span class="tag">輪胎（用量最大）</span><span class="tag">球鞋底</span><span class="tag">橡皮管</span><span class="tag">雨衣</span></div></div>
+    <div class="pcell"><div class="clabel">特性</div><div class="itext"><span class="hlg">綜合性能最佳</span>，耐磨、耐老化，是<span class="hlc">用量最大的合成橡膠</span>。比天然橡膠耐熱。耐油性較差，低溫柔韌性不如天然橡膠。</div></div>
+  </div>
+  <div class="pnote"><strong>聚合方式：</strong>兩種單體同時加成共聚，形成無規共聚物（random copolymer）。</div>
+</div>
+
+<!-- Silicone -->
+<div class="pcard rv">
+  <div class="pcard-top">
+    <div class="pcard-ident">
+      <div class="zh">聚二甲基矽氧烷</div><div class="nick">俗名：矽橡膠 / 矽氧橡膠 / Silicone / PDMS</div><div class="en">Polydimethylsiloxane</div>
+      <span class="fbadge">主鏈 Si–O–Si　　縮合聚合　　非碳主鏈</span>
+    </div>
+    <div class="pcard-rec"><div class="r-sym">⚗</div><div class="r-num" style="color:var(--violet);font-size:.85rem">特殊</div><div class="r-code">Si–O 主鏈</div></div>
+  </div>
+  <div class="pcard-grid">
+    <div class="pcell"><div class="clabel">聚合物結構（無機主鏈）</div><div class="sbox">      CH₃
+       |
+H–(O–Si)ₙ–OH
+       |
+      CH₃
+
+–Si–O–Si–O–（主鏈，矽氧鍵）
+ |       |
+CH₃    CH₃（側鏈，有機甲基）</div></div>
+    <div class="pcell"><div class="clabel">組成單體</div>
+      <div class="mname">學名：<strong>二羥二甲基矽烷</strong></div><div class="mnick">Dimethylsilanediol</div>
+      <div class="mform">C₂H₈O₂Si　含兩個 –OH</div>
+      <div class="mbox">      CH₃
+       |
+HO – Si – OH
+       |
+      CH₃
+
+（矽原子連結兩甲基和兩羥基）</div></div>
+    <div class="pcell"><div class="clabel">用途</div><div class="tags"><span class="tag">浴室防水膠條</span><span class="tag">墊圈</span><span class="tag">廚房用具</span><span class="tag">玩具</span><span class="tag">醫療器材</span><span class="tag">航太密封材</span></div></div>
+    <div class="pcell"><div class="clabel">特性</div><div class="itext"><span class="hly">主鏈為 Si–O 而非 C–C</span>，化學穩定性特強。耐高低溫（−60°C ～ 200°C），不溶於水和一般溶劑。無毒，生物相容性佳，屬「無機有機混合聚合物」。</div></div>
+  </div>
+  <div class="pnote"><strong>縮合反應：</strong>n HO–Si(CH₃)₂–OH → H–[O–Si(CH₃)₂]ₙ–OH ＋ (n–1) H₂O　｜　<strong>⚠️ 考試陷阱：</strong>矽橡膠是縮合聚合（非加成），主鏈是無機 Si–O 鍵！</div>
+</div>
+
+<!-- ══════ 5. COMPARE ══════ -->
+<div id="compare" class="chapter">
+  <div class="ch-inner">
+    <div class="ch-title">⚖️ 比較整理與考試重點</div>
+    <div class="ch-sub">加成 vs 縮合 · 橡膠對比 · 高頻考試陷阱</div>
+  </div>
+</div>
+
+<div class="cmp-grid rv">
+  <div class="cmp-card">
+    <h4 style="color:var(--cyan)">加成 vs 縮合聚合</h4>
+    <div class="cmp-row"><span class="cmp-k">單體條件</span><span class="cmp-v">含C=C / 含–OH、–COOH、–NH₂</span></div>
+    <div class="cmp-row"><span class="cmp-k">副產物</span><span class="cmp-v">無 / H₂O 或 HCl</span></div>
+    <div class="cmp-row"><span class="cmp-k">分子量</span><span class="cmp-v">= n×單體 / &lt; n×單體</span></div>
+    <div class="cmp-row"><span class="cmp-k">鍵結</span><span class="cmp-v">C=C→C–C / 酯鍵或醯胺鍵</span></div>
+  </div>
+  <div class="cmp-card">
+    <h4 style="color:var(--violet)">Nylon-66 vs Nylon-6</h4>
+    <div class="cmp-row"><span class="cmp-k">單體數目</span><span class="cmp-v">兩種（66）/ 一種（6）</span></div>
+    <div class="cmp-row"><span class="cmp-k">數字代表</span><span class="cmp-v">兩單體各6碳 / 重複單元6碳</span></div>
+    <div class="cmp-row"><span class="cmp-k">反應類型</span><span class="cmp-v">直接縮合 / 開環再縮合</span></div>
+    <div class="cmp-row"><span class="cmp-k">共同點</span><span class="cmp-v">醯胺鍵 –CO–NH–，鏈間氫鍵</span></div>
+  </div>
+  <div class="cmp-card">
+    <h4 style="color:var(--green)">天然橡膠加硫效果</h4>
+    <div class="cmp-row"><span class="cmp-k">未加硫</span><span class="cmp-v">受熱軟黏，遇冷脆硬</span></div>
+    <div class="cmp-row"><span class="cmp-k">加硫 8%</span><span class="cmp-v">S–S 橋接成網狀，彈性大增</span></div>
+    <div class="cmp-row"><span class="cmp-k">加硫 30~50%</span><span class="cmp-v">硬橡膠，質硬不變形（鋼筆桿）</span></div>
+  </div>
+  <div class="cmp-card">
+    <h4 style="color:var(--orange)">回收標誌對照</h4>
+    <div class="cmp-row"><span class="cmp-k">1 PET</span><span class="cmp-v">寶特瓶（可回收）</span></div>
+    <div class="cmp-row"><span class="cmp-k">2 HDPE</span><span class="cmp-v">硬PE（牛奶瓶）</span></div>
+    <div class="cmp-row"><span class="cmp-k" style="color:var(--red)">3 PVC ⚠</span><span class="cmp-v" style="color:var(--red)">含Cl，燃燒產HCl</span></div>
+    <div class="cmp-row"><span class="cmp-k">4 LDPE</span><span class="cmp-v">軟PE（保鮮膜）</span></div>
+    <div class="cmp-row"><span class="cmp-k">5 PP</span><span class="cmp-v">耐熱，可裝熱飲</span></div>
+    <div class="cmp-row"><span class="cmp-k">6 PS</span><span class="cmp-v">保麗龍，不耐溶劑</span></div>
+    <div class="cmp-row"><span class="cmp-k">7 OTHER</span><span class="cmp-v">PAN、PTFE、PMMA、PLA…</span></div>
+  </div>
+</div>
+<div style="margin-top:1.5rem">
+  <div class="tip rv"><strong>① PET 是縮合聚合，不是加成聚合</strong><br>含苯環≠加成聚合。PET 由對苯二甲酸（二元羧酸）＋乙二醇（二元醇）縮合脫水形成，屬聚酯，含酯鍵 –COO–。</div>
+  <div class="tip rv"><strong>② 耐綸-6 只用「一種」單體己內醯胺</strong><br>己內醯胺加水開環後自身縮合。耐綸-66 才用兩種單體（己二胺＋己二酸）。</div>
+  <div class="tip rv"><strong>③ 矽橡膠主鏈是 Si–O，縮合聚合，不是加成聚合</strong><br>矽橡膠（Silicone）單體含兩個 –OH，縮合脫水，主鏈為無機 –Si–O–Si–，耐熱性特強。</div>
+  <div class="tip rv"><strong>④ 乳酸（PLA 單體）同時含 –OH 和 –COOH，可自縮合</strong><br>只需一種單體就能聚合。PLA 可生物降解，體內水解無毒，手術縫線不需拆除。</div>
+  <div class="tip rv"><strong>⑤ 加成聚合無副產物，縮合聚合有副產物</strong><br>加成：聚合物分子量 = n × 單體分子量。縮合：需扣掉脫去的小分子（H₂O 或 HCl）。</div>
+  <div class="tip rv"><strong>⑥ PTFE（特夫綸）= PE 的 H 全換成 F</strong><br>C–F 鍵極穩定，摩擦係數最低，不沾黏，耐 260°C 高溫，被稱「塑膠王」。</div>
+  <div class="tip rv"><strong>⑦ 丁苯橡膠（SBR）是「共聚物」，用量最大的合成橡膠</strong><br>苯乙烯＋1,3-丁二烯共同加成聚合，形成無規共聚物，非均聚物。</div>
+</div>
+
+<!-- ══════ 6. QUIZ ══════ -->
+<div id="quiz" class="chapter">
+  <div class="ch-inner">
+    <div class="ch-title">✏️ 練習題</div>
+    <div class="ch-sub">8 題互動練習 · 點按鈕展開完整解答</div>
+  </div>
+</div>
+
+<div class="qcard rv"><div class="qtext"><span class="qnum">1</span>寶特瓶（PET）由哪兩種單體縮合聚合而成？寫出兩種單體的學名、俗名及化學式，並說明副產物。</div><button class="qbtn" onclick="tq(this)">顯示答案</button><div class="qans">① <strong>對苯二甲酸</strong>（Terephthalic acid，C₈H₆O₄，含兩個 –COOH）<br>② <strong>乙二醇</strong>（Ethylene glycol，C₂H₆O₂，含兩個 –OH）<br>副產物：H₂O（水）。每形成一個酯鍵脫去一個水，n 組單體共產生 (2n–1) 個水分子。</div></div>
+
+<div class="qcard rv"><div class="qtext"><span class="qnum">2</span>耐綸-66 和耐綸-6 的「數字」各代表什麼？兩者聚合方式有何不同？含有哪種官能基鍵結？</div><button class="qbtn" onclick="tq(this)">顯示答案</button><div class="qans">耐綸-66：「66」= 兩種單體各含 6 個碳（1,6-己二胺＋1,6-己二酸），直接縮合脫水。<br>耐綸-6：「6」= 重複單元含 6 個碳，僅一種單體（己內醯胺），先加水開環，再縮合聚合。<br>兩者都含<strong>醯胺鍵 –CO–NH–</strong>，鏈間可形成氫鍵使纖維強度高。</div></div>
+
+<div class="qcard rv"><div class="qtext"><span class="qnum">3</span>天然橡膠加硫（硫化）的目的為何？硫含量不同時性質有何差異？</div><button class="qbtn" onclick="tq(this)">顯示答案</button><div class="qans">目的：硫原子在鏈間形成 S–S 交聯鍵（硫橋），使線型結構轉變為三維網狀結構。<br>加硫量約 8%：彈性橡膠，耐拉伸不斷裂，外力消失後恢復，用於輪胎、雨衣等。<br>加硫量 30–50%：大量交聯→硬橡膠，質硬不易變形，用於製造鋼筆桿。</div></div>
+
+<div class="qcard rv"><div class="qtext"><span class="qnum">4</span>矽橡膠（Silicone）的主鏈結構為何？它是加成聚合還是縮合聚合？與一般有機橡膠最大差異為何？</div><button class="qbtn" onclick="tq(this)">顯示答案</button><div class="qans">主鏈結構：–Si–O–Si–O–（矽氧交替，矽氧鍵而非碳碳鍵）。<br>聚合方式：<strong>縮合聚合</strong>（二羥二甲基矽烷脫水），副產物為 H₂O。<br>最大差異：主鏈為<strong>無機的 Si–O 鍵</strong>，非有機 C–C 主鏈，因此化學惰性極強，耐高低溫（−60°C ～ 200°C）。</div></div>
+
+<div class="qcard rv"><div class="qtext"><span class="qnum">5</span>以下哪些是加成聚合？哪些是縮合聚合？<br>PE、PVC、PET、Nylon-66、PLA、Teflon、PS、SBR</div><button class="qbtn" onclick="tq(this)">顯示答案</button><div class="qans"><strong>加成聚合：</strong>PE（乙烯）、PVC（氯乙烯）、Teflon（四氟乙烯）、PS（苯乙烯）、SBR（丁二烯+苯乙烯共聚）<br><strong>縮合聚合：</strong>PET（二酸+二醇→聚酯）、Nylon-66（二胺+二酸→聚醯胺）、PLA（乳酸自縮合→聚酯）</div></div>
+
+<div class="qcard rv"><div class="qtext"><span class="qnum">6</span>PTFE（特夫綸）的單體是什麼？為何化學穩定性極高？說明其結構與 PE 的關係。</div><button class="qbtn" onclick="tq(this)">顯示答案</button><div class="qans">單體：<strong>四氟乙烯（CF₂=CF₂，C₂F₄）</strong>。<br>穩定性極高：C–F 鍵能大（約 485 kJ/mol），F 電負度最大，對碳鏈有強烈屏蔽作用，幾乎不與任何物質反應。<br>與PE關係：PTFE 的 –(CF₂–CF₂)ₙ– 與 PE 的 –(CH₂–CH₂)ₙ– 完全對應，差別在於所有 H 原子全換成 F 原子。</div></div>
+
+<div class="qcard rv"><div class="qtext"><span class="qnum">7</span>聚乳酸（PLA）為何只需一種單體即可聚合？其用途與一般不可降解塑膠有何不同？</div><button class="qbtn" onclick="tq(this)">顯示答案</button><div class="qans">原因：乳酸（HO–CH(CH₃)–COOH）分子中同時含<strong>羥基（–OH）和羧基（–COOH）</strong>，兩種官能基互相縮合脫水形成酯鍵，因此一種單體即可自行聚合。<br>用途特色：PLA 可生物降解（水解為乳酸）；在人體內緩慢水解，手術縫線和骨科固定板不需二次手術取出。另可用於免洗餐具、3D列印耗材。</div></div>
+
+<div class="qcard rv"><div class="qtext"><span class="qnum">8</span>回收標誌 3 號的塑膠是什麼？為何特別危險？日常中有哪些製品使用它？</div><button class="qbtn" onclick="tq(this)">顯示答案</button><div class="qans">3 號為 <strong>PVC（聚氯乙烯，Polyvinyl Chloride）</strong>，單體為氯乙烯（CH₂=CHCl）。<br>危險原因：含氯原子，燃燒時產生有毒 HCl 氣體，高溫下甚至產生戴奧辛（TCDD）等劇毒氯有機物。<br>常見製品：雨衣、水管、電線電纜絕緣層、塑膠地板、人造革。</div></div>
+
+</main>
+<div style="height:5rem"></div>
+
+<script>
+function tq(btn){
+  const a=btn.nextElementSibling;
+  const s=a.classList.toggle('show');
+  btn.textContent=s?'隱藏答案':'顯示答案';
+}
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){setTimeout(()=>e.target.classList.add('vis'),i*55);io.unobserve(e.target);}
+  });
+},{threshold:0.06});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// nav highlight
+const sectionIds=['overview','addition','condensation','rubber','compare','quiz'];
+const links=document.querySelectorAll('.nav-link');
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      links.forEach(l=>l.classList.remove('active'));
+      const a=document.querySelector(`.nav-link[href="#${e.target.id}"]`);
+      if(a)a.classList.add('active');
+    }
+  });
+},{threshold:0.25});
+sectionIds.forEach(id=>{const el=document.getElementById(id);if(el)obs.observe(el);});
+</script>
+</body>
+</html>
